@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"pool-2-thread-1","id":1},{"content":"pool-2-thread-2","id":2},{"content":"pool-2-thread-3","id":3},{"content":"pool-2-thread-4","id":4},{"content":"pool-2-thread-5","id":5}];
+var items = [{"id":1,"group":1,"content":"examples\/users\/deleteeliminarusuario[1:8]","start":1764202480583,"end":1764202505939,"title":"examples\/users\/deleteeliminarusuario[1:8] 19:14:40.583-19:15:05.939 Deletar um usuário existente"},{"id":2,"group":2,"content":"examples\/users\/getbuscarusuarioporid[1:7]","start":1764202480647,"end":1764202505399,"title":"examples\/users\/getbuscarusuarioporid[1:7] 19:14:40.647-19:15:05.399 buscar usuario por ID"},{"id":3,"group":3,"content":"examples\/users\/getlistadeusuarios[1:6]","start":1764202480583,"end":1764202505916,"title":"examples\/users\/getlistadeusuarios[1:6] 19:14:40.583-19:15:05.916 listar de todos los usuarios"},{"id":4,"group":4,"content":"examples\/users\/postregistrarusuario[1:7]","start":1764202480583,"end":1764202505700,"title":"examples\/users\/postregistrarusuario[1:7] 19:14:40.583-19:15:05.700 crear usuario"},{"id":5,"group":5,"content":"examples\/users\/putactualizarusuario[1:8]","start":1764202480583,"end":1764202505940,"title":"examples\/users\/putactualizarusuario[1:8] 19:14:40.583-19:15:05.940 actualizar un usuario existente"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>
